@@ -1,0 +1,792 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EYadTscAt — شبكة حوسبة عالمية موزعة | Global Decentralized Computing Network</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#070A0E',
+        'on-surface': '#F1F5F9',
+        'surface-container-lowest': '#040608',
+        'surface-container-low': '#0C1117',
+        'surface-container': '#111820',
+        'surface-container-high': '#17202B',
+        'on-surface-variant': '#94A3B8',
+        'primary': '#10B981',
+        'on-primary': '#022C22',
+        'primary-container': '#064E3B',
+        'on-primary-container': '#A7F3D0',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'outline': '#334155',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Chakra Petch"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .blueprint-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .emerald-aura {
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.04) 48%, transparent 72%);
+    }
+  </style>
+
+<style id="eyadtscat-functional-layer">
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
+  body { overflow-x:hidden; }
+  :focus-visible { outline:2px solid #10B981 !important; outline-offset:3px; }
+  button,a { -webkit-tap-highlight-color:transparent; }
+  .workload-tab { cursor:pointer; }
+  .workload-tab[aria-selected="true"] { background:#10B981 !important; color:#022C22 !important; }
+  .workload-panel[hidden] { display:none !important; }
+  [data-reveal] { opacity:0; transform:translateY(14px); transition:opacity .5s ease,transform .5s ease; }
+  [data-reveal].is-visible { opacity:1; transform:none; }
+  .ey-toast { position:fixed; z-index:100; inset-inline:16px; bottom:18px; margin-inline:auto; max-width:560px;
+    display:flex; align-items:center; gap:12px; padding:14px 18px; border:1px solid #10B981;
+    border-radius:10px; background:#064E3B; color:#A7F3D0; box-shadow:0 14px 50px #0008; }
+  .ey-toast[hidden] { display:none !important; }
+  .ey-toast button { margin-inline-start:auto; font-size:20px; }
+  .command-copy { cursor:pointer; }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    [data-reveal] { opacity:1; transform:none; }
+  }
+  @media (max-width:640px) {
+    .blueprint-grid-bg { background-size:32px 32px; }
+    header .max-w-7xl > div { padding-inline:12px; }
+    header a[href="#download"] { padding-inline:12px; }
+    section h1 { overflow-wrap:anywhere; }
+    .ey-toast { bottom:10px; }
+  }
+</style>
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col blueprint-grid-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 4-Column Top Metadata Ledger Bar -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 items-stretch border-x border-outline-variant">
+        <!-- Cell 1: Brand Identity -->
+        <div class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-md lg:border-e border-outline-variant">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Network online" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tracking-wide">EYadTscAt</span>
+        </div>
+
+        <!-- Cell 2: Network Role -->
+        <div class="hidden lg:flex items-center px-gutter-lg py-gutter-md border-e border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="شبكة حوسبة عالمية موزعة" data-en="GLOBAL DISTRIBUTED COMPUTE">شبكة حوسبة عالمية موزعة</span>
+        </div>
+
+        <!-- Cell 3: Live Status -->
+        <div class="hidden lg:flex items-center justify-between px-gutter-lg py-gutter-md border-e border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums" data-ar="الإصدار v2.4.0 · متصل" data-en="v2.4.0 · NODE ONLINE">الإصدار v2.4.0 · متصل</span>
+        </div>
+
+        <!-- Cell 4: Language Switcher + Primary CTA -->
+        <div class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md">
+          <button id="lang-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Switch language" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-10 rounded-md bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">translate</span>
+            <span id="lang-toggle-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">EN</span>
+          </button>
+
+          <a href="#download" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-lg h-10 rounded-full font-body font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-primary" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary" data-ar="تنزيل التطبيق" data-en="Download">تنزيل التطبيق</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section data-reveal class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto border-x border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+          <!-- Hero Copy & Direct OS Downloads -->
+          <div class="lg:col-span-7 p-gutter-xl lg:p-section flex flex-col justify-center gap-gutter-lg lg:border-e border-outline-variant">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-primary"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary" data-ar="الحاسوب الفائق المرن · ELASTIC SUPERCOMPUTER" data-en="ELASTIC SUPERCOMPUTER // UNIFIED COMPUTE LAYER">الحاسوب الفائق المرن · ELASTIC SUPERCOMPUTER</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-ar="حوّل القدرة الحاسوبية العالمية إلى حاسوب فائق واحد" data-en="Unify Global Hardware Into One Elastic Supercomputer">حوّل القدرة الحاسوبية العالمية إلى حاسوب فائق واحد</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-ar="تجمع شبكة EYadTscAt طاقة المعالجات CPU وبطاقات GPU والذاكرة والتخزين عبر العالم لتشغيل أعباء الذكاء الاصطناعي والرندر والمحاكاة العلمية بكفاءة عالية وأمان معزول، مع مكافآت فورية لكل عمل منجز." data-en="EYadTscAt aggregates distributed CPU, GPU, RAM, and storage resources worldwide into a verifiable compute fabric—powering AI inference, 3D rendering, and scientific simulation with isolated execution and instant rewards.">تجمع شبكة EYadTscAt طاقة المعالجات CPU وبطاقات GPU والذاكرة والتخزين عبر العالم لتشغيل أعباء الذكاء الاصطناعي والرندر والمحاكاة العلمية بكفاءة عالية وأمان معزول، مع مكافآت فورية لكل عمل منجز.</p>
+
+            <!-- Direct OS Download Buttons (Linux, macOS, Windows) -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="تنزيل تطبيق سطح المكتب مباشرة:" data-en="DOWNLOAD DESKTOP NODE CLIENT:">تنزيل تطبيق سطح المكتب مباشرة:</span>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <button type="button" data-download-os="Linux" data-download-pkg="EYadTscAt-2.4.0-x86_64.AppImage" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-body font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-lg text-on-primary" aria-hidden="true">terminal</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary" data-ar="تحميل لنظام Linux" data-en="Download for Linux">تحميل لنظام Linux</span>
+                </button>
+
+                <button type="button" data-download-os="macOS" data-download-pkg="EYadTscAt-2.4.0-universal.dmg" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm rounded-full hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">laptop_mac</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface" data-ar="تحميل لنظام macOS" data-en="Download for macOS">تحميل لنظام macOS</span>
+                </button>
+
+                <button type="button" data-download-os="Windows" data-download-pkg="EYadTscAt-2.4.0-win64-setup.exe" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container border border-outline-variant text-on-surface px-gutter-lg py-gutter-sm rounded-full hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">desktop_windows</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface" data-ar="تحميل لنظام Windows" data-en="Download for Windows">تحميل لنظام Windows</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Backlit Visual Stage with Wireframe Brackets -->
+          <div class="lg:col-span-5 p-gutter-xl flex flex-col justify-between gap-gutter-lg bg-surface-container-lowest relative overflow-hidden">
+            <div class="emerald-aura absolute inset-0 pointer-events-none"></div>
+            <div class="relative z-10 flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">MESH // TOPOLOGY_01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">99.98% VERIFIED</span>
+            </div>
+
+            <div class="relative z-10 p-gutter-sm border border-outline-variant rounded-md bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZb11fNBGJnqAYeTAkMoc2dYeQ35Ypoe3oOTPsSoyMBXFdFJmwCHniwRG1bTNVPQySVM-AeCCIoUDaiAgV6UQVqEHH9PsW87Zx97qv_I0e-dxoSrRKh5Vks3Mfb1v4MGdYnLUR_EhWx-aPs8OVRkpHnSNYh-_I4M_TVxzdJWH5dHkfit30-miohdCN3wQ-Yo6_XB0tFkpdWznvwlOZtb6gjEtTcxAqxGvS6PDzZ6ph5iZtFOgkoAEi-J4dCuTZqGwG" alt="EYadTscAt distributed supercomputer hardware cluster" class="w-full h-72 object-cover rounded-sm">
+            </div>
+
+            <div class="relative z-10 grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="النواة" data-en="CORE">النواة</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">Rust + QUIC</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="التسريع" data-en="COMPUTE">التسريع</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">CUDA / ROCm</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="الرصيد" data-en="ECONOMY">الرصيد</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-primary">TER · AET</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resource Matrix Section (5 Resource Types + Elastic Scaling) -->
+      <section data-reveal class="border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto border-x border-outline-variant">
+          <div class="p-gutter-xl border-b border-outline-variant flex flex-col md:flex-row md:items-end justify-between gap-gutter-md bg-surface-container-low">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">01 // HARDWARE FABRIC</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-ar="موارد الشبكة الحاسوبية الموحدة" data-en="Unified Compute Resource Matrix">موارد الشبكة الحاسوبية الموحدة</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="استفد من كامل إمكانات العتاد الموزع عبر خمس طبقات موارد متكاملة تتوسع مرونتها لحظيًا حسب حجم المهمة." data-en="Harness distributed hardware across five integrated resource layers that scale elastically to match any workload.">استفد من كامل إمكانات العتاد الموزع عبر خمس طبقات موارد متكاملة تتوسع مرونتها لحظيًا حسب حجم المهمة.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <!-- CPU -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl border-b lg:border-e border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">memory</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">CPU</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">PARALLEL</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="المعالجة العامة والمهام المتوازية وتحليل البيانات بسرعة عالية عبر أنوية متعددة." data-en="General-purpose processing, parallel task execution, and high-throughput data analysis.">المعالجة العامة والمهام المتوازية وتحليل البيانات بسرعة عالية عبر أنوية متعددة.</p>
+            </article>
+
+            <!-- GPU -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl border-b lg:border-e border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">developer_board</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">GPU</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">CUDA / ROCm</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="تشغيل وتدريب نماذج الذكاء الاصطناعي، الاستدلال، ومعالجة الرسوميات المتوازية." data-en="AI model inference, distributed training, and massively parallel graphics compute.">تشغيل وتدريب نماذج الذكاء الاصطناعي، الاستدلال، ومعالجة الرسوميات المتوازية.</p>
+            </article>
+
+            <!-- RAM -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl border-b border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">dns</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">RAM</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">HIGH-SPEED</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="تشغيل التطبيقات الكثيفة والبيانات المؤقتة داخل حاويات معزولة ومحددة السعة." data-en="High-speed memory allocation for active workloads and isolated in-memory datasets.">تشغيل التطبيقات الكثيفة والبيانات المؤقتة داخل حاويات معزولة ومحددة السعة.</p>
+            </article>
+
+            <!-- Storage -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl border-b lg:border-b-0 lg:border-e border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">hard_drive</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Storage</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">ENCRYPTED</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="تخزين موزع وآمن للملفات ومجموعات البيانات والنتائج وفق سياسات الشبكة." data-en="Distributed encrypted storage for datasets, artifacts, and verified job outputs.">تخزين موزع وآمن للملفات ومجموعات البيانات والنتائج وفق سياسات الشبكة.</p>
+            </article>
+
+            <!-- Network -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl border-b lg:border-b-0 lg:border-e border-outline-variant bg-surface flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">hub</span>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Network</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">QUIC / P2P</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="نقل البيانات المشفر والتواصل المباشر منخفض الكمون بين العقد الإقليمية والعالمية." data-en="Encrypted high-bandwidth transport and low-latency peer-to-peer node routing.">نقل البيانات المشفر والتواصل المباشر منخفض الكمون بين العقد الإقليمية والعالمية.</p>
+            </article>
+
+            <!-- Elastic Supercomputer -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl bg-surface-container flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">auto_awesome_mosaic</span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" data-ar="توسع مرن فوري" data-en="Elastic Scaling">توسع مرن فوري</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">ELASTIC</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="إضافة عقد جديدة تلقائيًا عند ارتفاع الطلب وإعادة الجدولة الفورية لضمان استمرارية التنفيذ." data-en="Dynamically attach nodes under peak load and reschedule sub-tasks seamlessly without downtime.">إضافة عقد جديدة تلقائيًا عند ارتفاع الطلب وإعادة الجدولة الفورية لضمان استمرارية التنفيذ.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Workloads Tabs Section -->
+      <section data-reveal class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto border-x border-outline-variant p-gutter-xl lg:p-section flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">02 // TARGET WORKLOADS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-ar="مصممة لأصعب أعباء الحوسبة الحديثة" data-en="Built for Modern Compute-Intensive Workloads">مصممة لأصعب أعباء الحوسبة الحديثة</h2>
+          </div>
+
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="Target workloads" class="flex flex-wrap border border-outline-variant rounded-md bg-surface p-gutter-xs gap-gutter-xs">
+              <button role="tab" id="tab-ai" aria-selected="true" aria-controls="panel-ai" tabindex="0" class="workload-tab px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg" data-ar="الذكاء الاصطناعي" data-en="AI &amp; ML">الذكاء الاصطناعي</span>
+              </button>
+              <button role="tab" id="tab-render" aria-selected="false" aria-controls="panel-render" tabindex="-1" class="workload-tab px-gutter-lg py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg" data-ar="الرندر ثلاثي الأبعاد" data-en="3D Rendering">الرندر ثلاثي الأبعاد</span>
+              </button>
+              <button role="tab" id="tab-science" aria-selected="false" aria-controls="panel-science" tabindex="-1" class="workload-tab px-gutter-lg py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg" data-ar="المحاكاة العلمية" data-en="Scientific Compute">المحاكاة العلمية</span>
+              </button>
+              <button role="tab" id="tab-enterprise" aria-selected="false" aria-controls="panel-enterprise" tabindex="-1" class="workload-tab px-gutter-lg py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg" data-ar="تطبيقات المؤسسات" data-en="Enterprise">تطبيقات المؤسسات</span>
+              </button>
+            </div>
+
+            <div role="tabpanel" id="panel-ai" aria-labelledby="tab-ai" tabindex="0" class="workload-panel mt-gutter-md p-gutter-xl bg-surface-container border border-outline-variant rounded-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface" data-ar="تشغيل النماذج والاستدلال والتدريب الموزع" data-en="Distributed AI Inference &amp; Model Training">تشغيل النماذج والاستدلال والتدريب الموزع</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="تكامل مباشر مع أطر PyTorch وONNX ومسرّعات CUDA وROCm لتوزيع مهام الذكاء الاصطناعي الضخمة عبر عشرات بطاقات GPU بتكلفة مرنة وأداء فائق." data-en="Native support for PyTorch, ONNX, CUDA, and ROCm lets you scale LLM inference and parallel training across distributed GPU nodes with deterministic verification.">تكامل مباشر مع أطر PyTorch وONNX ومسرّعات CUDA وROCm لتوزيع مهام الذكاء الاصطناعي الضخمة عبر عشرات بطاقات GPU بتكلفة مرنة وأداء فائق.</p>
+              </div>
+              <div class="lg:col-span-4 flex flex-col gap-gutter-xs border-t lg:border-t-0 lg:border-s border-outline-variant pt-gutter-md lg:pt-0 lg:ps-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">AI ENGINE STACK</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">PyTorch · ONNX · CUDA</span>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-render" aria-labelledby="tab-render" tabindex="0" hidden class="workload-panel mt-gutter-md p-gutter-xl bg-surface-container border border-outline-variant rounded-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface" data-ar="تصيير المشاهد والرسوميات ثلاثية الأبعاد" data-en="High-Speed 3D Scene &amp; Frame Rendering">تصيير المشاهد والرسوميات ثلاثية الأبعاد</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="قسّم إطارات الفيديو والمشاهد المعقدة على مئات العقد المتصلة بالتوازي، واحصل على النتائج النهائية في جزء من الوقت المعتاد." data-en="Split complex 3D frames and visual effects pipelines across global GPU clusters simultaneously, cutting render times dramatically.">قسّم إطارات الفيديو والمشاهد المعقدة على مئات العقد المتصلة بالتوازي، واحصل على النتائج النهائية في جزء من الوقت المعتاد.</p>
+              </div>
+              <div class="lg:col-span-4 flex flex-col gap-gutter-xs border-t lg:border-t-0 lg:border-s border-outline-variant pt-gutter-md lg:pt-0 lg:ps-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">PARALLEL RENDER</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">Multi-Frame · GPU Farm</span>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-science" aria-labelledby="tab-science" tabindex="0" hidden class="workload-panel mt-gutter-md p-gutter-xl bg-surface-container border border-outline-variant rounded-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface" data-ar="المحاكاة العلمية والحسابات الهندسية" data-en="Scientific Simulation &amp; Batch Analytics">المحاكاة العلمية والحسابات الهندسية</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="نفّذ التجارب العددية ومعالجة البيانات على دفعات باستخدام بيئات MPI وRay وDask مع تحقق دقيق من صحة كل نتيجة." data-en="Run numerical experiments, molecular simulations, and batch data transformations with MPI, Ray, and Dask orchestration.">نفّذ التجارب العددية ومعالجة البيانات على دفعات باستخدام بيئات MPI وRay وDask مع تحقق دقيق من صحة كل نتيجة.</p>
+              </div>
+              <div class="lg:col-span-4 flex flex-col gap-gutter-xs border-t lg:border-t-0 lg:border-s border-outline-variant pt-gutter-md lg:pt-0 lg:ps-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">DISTRIBUTED MATH</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">MPI · Ray · Dask</span>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-enterprise" aria-labelledby="tab-enterprise" tabindex="0" hidden class="workload-panel mt-gutter-md p-gutter-xl bg-surface-container border border-outline-variant rounded-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface" data-ar="بنية حوسبة مرنة لتطبيقات المؤسسات" data-en="Elastic Infrastructure for Enterprise Pipelines">بنية حوسبة مرنة لتطبيقات المؤسسات</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="واجهة موحدة لطلب الموارد وتوجيه المهام عبر مجموعات إقليمية عالية السرعة أو مجموعات عالمية واسعة النطاق مع تدقيق كامل للاستهلاك." data-en="A unified compute API to route internal workloads across low-latency regional clusters or global pools with auditable telemetry.">واجهة موحدة لطلب الموارد وتوجيه المهام عبر مجموعات إقليمية عالية السرعة أو مجموعات عالمية واسعة النطاق مع تدقيق كامل للاستهلاك.</p>
+              </div>
+              <div class="lg:col-span-4 flex flex-col gap-gutter-xs border-t lg:border-t-0 lg:border-s border-outline-variant pt-gutter-md lg:pt-0 lg:ps-gutter-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">UNIFIED LAYER</span>
+                <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">SLA · Audit Logs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Regional & Global Clusters + How It Works -->
+      <section data-reveal class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto border-x border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Regional vs Global Clusters -->
+          <div class="lg:col-span-6 p-gutter-xl lg:p-section lg:border-e border-outline-variant flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">03 // CLUSTER TOPOLOGY</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-ar="مجموعات إقليمية وعالمية ذكية" data-en="Regional &amp; Global Compute Clusters">مجموعات إقليمية وعالمية ذكية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 gap-gutter-md">
+              <div class="p-gutter-lg bg-surface-container border border-outline-variant rounded-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" data-ar="المجموعات الإقليمية (Regional Clusters)" data-en="Regional Clusters">المجموعات الإقليمية (Regional Clusters)</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary shrink-0">LOW LATENCY</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="تجمع الأجهزة الأقرب جغرافيًا والأسرع اتصالًا لتنفيذ المهام المترابطة التي تتبادل بيانات مكثفة." data-en="Co-locates geographically proximate, high-bandwidth nodes for tightly coupled workloads with heavy inter-node data exchange.">تجمع الأجهزة الأقرب جغرافيًا والأسرع اتصالًا لتنفيذ المهام المترابطة التي تتبادل بيانات مكثفة.</p>
+              </div>
+
+              <div class="p-gutter-lg bg-surface-container border border-outline-variant rounded-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" data-ar="المجموعات العالمية (Global Clusters)" data-en="Global Clusters">المجموعات العالمية (Global Clusters)</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary shrink-0">PLANETARY SCALE</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="توزع المهام المستقلة والمتوازية على آلاف الأجهزة حول العالم عبر طبقة حوسبة موحدة." data-en="Distributes independent parallel workloads across continents through a single unified compute interface.">توزع المهام المستقلة والمتوازية على آلاف الأجهزة حول العالم عبر طبقة حوسبة موحدة.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-sm border border-outline-variant rounded-md bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhupNYJAOACDYmq22qQ5Aagfjmh3Ifi_vwRPES6HEyQ7HPFEFmJukS9LTl2hxxssM_UaPZWS5mfhYW6y-NimaTzmd7Lk0VDy5N7W1kErtvgA_xnxcvKQmzq-E7foTt68Q3etnzl3mW5r0d8rbF-j6oL-rLKVRRqoFVzkfJdRuFlYf5vq590yFIBADhGY6z5qaIQabq95JAD2dXNeifsJ_VIk-wVWIEvOHkmLe7c3gY9GcljkBobnBlKMi8" alt="Regional and global cluster network topology" class="w-full h-48 object-cover rounded-sm">
+            </div>
+          </div>
+
+          <!-- Right: 4-Stage Execution Pipeline + Security & Economics -->
+          <div class="lg:col-span-6 p-gutter-xl lg:p-section flex flex-col justify-between gap-gutter-lg bg-surface-container-low">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">04 // EXECUTION PIPELINE</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-ar="كيف تعمل الشبكة؟" data-en="Verified Execution Flow">كيف تعمل الشبكة؟</h2>
+            </div>
+
+            <ol class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-md p-gutter-md bg-surface-container border border-outline-variant rounded-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums shrink-0">01</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance" data-ar="انضمام الجهاز وتوصيف الموارد" data-en="Node Registration &amp; Profiling">انضمام الجهاز وتوصيف الموارد</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance" data-ar="يشغّل المالك برنامج العقدة ويحدد الموارد المتاحة، فتسجل الشبكة قدراته وجودة اتصاله." data-en="Operators launch the desktop node, set resource quotas, and register verified hardware telemetry.">يشغّل المالك برنامج العقدة ويحدد الموارد المتاحة، فتسجل الشبكة قدراته وجودة اتصاله.</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md p-gutter-md bg-surface-container border border-outline-variant rounded-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums shrink-0">02</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance" data-ar="الجدولة الذكية والتنفيذ المعزول" data-en="Smart Scheduling &amp; Sandboxed Execution">الجدولة الذكية والتنفيذ المعزول</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance" data-ar="يختار المجدول العالمي العقد المثالية وتُنفذ المهمة داخل بيئة معزولة ومشفرة بصلاحيات محدودة." data-en="The Global Scheduler routes tasks to optimal nodes inside strictly isolated, encrypted sandboxes.">يختار المجدول العالمي العقد المثالية وتُنفذ المهمة داخل بيئة معزولة ومشفرة بصلاحيات محدودة.</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md p-gutter-md bg-surface-container border border-outline-variant rounded-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary/10 border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm tabular-nums shrink-0">03</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance" data-ar="التحقق واحتساب المكافآت (TER / AET)" data-en="Result Verification &amp; TER / AET Settlement">التحقق واحتساب المكافآت (TER / AET)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance" data-ar="تُفحص النتائج آليًا لضمان الموثوقية، ثم تُحتسب مكافآت العمل المنجز فورًا عبر رصيد TER." data-en="Outputs pass automated integrity checks before instant TER compute credit and AET reward settlement.">تُفحص النتائج آليًا لضمان الموثوقية، ثم تُحتسب مكافآت العمل المنجز فورًا عبر رصيد TER.</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Security & Tech Pill Strip -->
+            <div class="p-gutter-lg bg-surface border border-outline-variant rounded-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary" data-ar="البنية التقنية والأمان" data-en="ARCHITECTURE &amp; SECURITY">البنية التقنية والأمان</span>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Rust Runtime</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">QUIC / gRPC</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">libp2p</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">E2E Encrypted</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-container px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant">Zero-Trust Sandbox</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop App Downloads Hub (Linux, macOS, Windows) -->
+      <section data-reveal id="download" class="border-b border-outline-variant bg-surface relative">
+        <div class="max-w-7xl mx-auto border-x border-outline-variant p-gutter-xl lg:p-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">05 // DESKTOP INSTALLERS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-ar="نزّل تطبيق EYadTscAt لجهازك الآن" data-en="Download EYadTscAt for Your Desktop">نزّل تطبيق EYadTscAt لجهازك الآن</h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose" data-ar="تطبيق أصلي سريع وخفيف مبني بلغة Rust متاح لأنظمة Linux وmacOS وWindows لتشغيل عقدتك أو إرسال المهام فورًا." data-en="Native, lightweight Rust-powered desktop clients for Linux, macOS, and Windows—join the network or dispatch jobs in seconds.">تطبيق أصلي سريع وخفيف مبني بلغة Rust متاح لأنظمة Linux وmacOS وWindows لتشغيل عقدتك أو إرسال المهام فورًا.</p>
+          </div>
+
+          <!-- Download Feedback Toast -->
+          <div id="download-banner" hidden class="p-gutter-md rounded-md bg-primary-container border border-primary flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-primary-container text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="download-banner-text" data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary-container"></span>
+            </div>
+            <button id="download-banner-close" type="button" aria-label="Close notification" class="text-on-primary-container hover:opacity-80">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Linux Card -->
+            <article data-reveal data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">terminal</span>
+                    <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Linux</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">v2.4.0</span>
+                </header>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">x86_64 · ARM64 · AppImage / .deb / .rpm</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="دعم كامل لمسرّعات CUDA وROCm وتشغيل العقد كخدمة نظام systemd." data-en="Full CUDA &amp; ROCm hardware acceleration with native systemd daemon support.">دعم كامل لمسرّعات CUDA وROCm وتشغيل العقد كخدمة نظام systemd.</p>
+                <div class="command-copy p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant overflow-x-auto" dir="ltr" role="button" tabindex="0" aria-label="Copy install command" title="Copy command">
+                  <code>curl -fsSL https://eyadtscat.org/install.sh | sh</code>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-download-os="Linux" data-download-pkg="EYadTscAt-2.4.0-x86_64.AppImage" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-body font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-on-primary" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary" data-ar="تنزيل لنظام Linux" data-en="Download for Linux">تنزيل لنظام Linux</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- macOS Card -->
+            <article data-reveal data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">laptop_mac</span>
+                    <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">macOS</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">v2.4.0</span>
+                </header>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Apple Silicon (M1–M4) &amp; Intel · Universal .dmg</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="محسّن لمعالجات Apple Silicon مع إدارة ذكية للطاقة والحوسبة في الخلفية." data-en="Optimized for Apple Silicon Unified Memory with low-overhead background scheduling.">محسّن لمعالجات Apple Silicon مع إدارة ذكية للطاقة والحوسبة في الخلفية.</p>
+                <div class="command-copy p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant overflow-x-auto" dir="ltr" role="button" tabindex="0" aria-label="Copy install command" title="Copy command">
+                  <code>brew install --cask eyadtscat</code>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-download-os="macOS" data-download-pkg="EYadTscAt-2.4.0-universal.dmg" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-body font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-on-primary" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary" data-ar="تنزيل لنظام macOS" data-en="Download for macOS">تنزيل لنظام macOS</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Windows Card -->
+            <article data-reveal data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">desktop_windows</span>
+                    <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface">Windows</h3>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">v2.4.0</span>
+                </header>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Windows 10 / 11 (64-bit) · .exe / .msi</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant" data-ar="مثبت رسومي فوري مع عزل مدمج للعتاد ودعم بطاقات NVIDIA وAMD." data-en="One-click installer with integrated sandbox isolation and NVIDIA/AMD GPU support.">مثبت رسومي فوري مع عزل مدمج للعتاد ودعم بطاقات NVIDIA وAMD.</p>
+                <div class="command-copy p-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant overflow-x-auto" dir="ltr" role="button" tabindex="0" aria-label="Copy install command" title="Copy command">
+                  <code>winget install EYadTscAt.Node</code>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-download-os="Windows" data-download-pkg="EYadTscAt-2.4.0-win64-setup.exe" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-full font-body font-semibold hover:opacity-90 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-on-primary" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-primary" data-ar="تنزيل لنظام Windows" data-en="Download for Windows">تنزيل لنظام Windows</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto border-x border-outline-variant px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">EYadTscAt</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-ar="· شبكة حوسبة عالمية موزعة" data-en="· Global Decentralized Computing Network">· شبكة حوسبة عالمية موزعة</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">LINUX · MACOS · WINDOWS // v2.4.0</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <script>
+    // ضع روابط ملفات التثبيت الحقيقية هنا بعد رفعها:
+    // window.EYADTSCAT_DOWNLOADS = {
+    //   Linux: 'https://your-domain.example/EYadTscAt.AppImage',
+    //   macOS: 'https://your-domain.example/EYadTscAt.dmg',
+    //   Windows: 'https://your-domain.example/EYadTscAt-Setup.exe'
+    // };
+  </script>
+  <script>
+  (() => {
+    'use strict';
+    const root = document.documentElement;
+    const langButton = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-toggle-label');
+    let language = 'ar';
+    let toastTimer;
+
+    const messages = {
+      ar: {
+        copied: 'تم نسخ الأمر. الصقه في الطرفية لإكمال الخطوة.',
+        copyFail: 'تعذّر النسخ تلقائيًا؛ حدّد الأمر وانسخه يدويًا.',
+        unavailable: 'ملف التثبيت غير مرفق حاليًا. أضف رابط الحزمة الفعلي في إعدادات الموقع قبل النشر.',
+        close: 'إغلاق'
+      },
+      en: {
+        copied: 'Command copied. Paste it into your terminal to continue.',
+        copyFail: 'Could not copy automatically. Select and copy the command manually.',
+        unavailable: 'The installer file is not connected yet. Add the real package URL in the site configuration before publishing.',
+        close: 'Close'
+      }
+    };
+
+    function notify(message) {
+      let toast = document.getElementById('ey-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'ey-toast';
+        toast.className = 'ey-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">info</span><span class="ey-toast-message"></span><button type="button" aria-label="Close">×</button>';
+        document.body.appendChild(toast);
+        toast.querySelector('button').addEventListener('click', () => toast.hidden = true);
+      }
+      toast.querySelector('.ey-toast-message').textContent = message;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.hidden = true, 5200);
+    }
+
+    function setLanguage(next) {
+      language = next;
+      root.lang = next;
+      root.dir = next === 'ar' ? 'rtl' : 'ltr';
+      if (langLabel) langLabel.textContent = next === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-ar][data-en]').forEach(node => {
+        const value = node.getAttribute('data-' + next);
+        if (value !== null) node.textContent = value;
+      });
+      document.querySelectorAll('[aria-label]').forEach(node => {
+        if (node.dataset.arLabel || node.dataset.enLabel) {
+          node.setAttribute('aria-label', next === 'ar' ? node.dataset.arLabel : node.dataset.enLabel);
+        }
+      });
+      document.title = next === 'ar'
+        ? 'EYadTscAt — شبكة حوسبة عالمية موزعة'
+        : 'EYadTscAt — Global Decentralized Computing Network';
+      try { localStorage.setItem('eyadtscat-language', next); } catch (_) {}
+    }
+
+    if (langButton) {
+      langButton.addEventListener('click', () => setLanguage(language === 'ar' ? 'en' : 'ar'));
+    }
+    try {
+      const saved = localStorage.getItem('eyadtscat-language');
+      if (saved === 'en' || saved === 'ar') setLanguage(saved);
+    } catch (_) {}
+
+    // Accessible workload tabs: click, Enter/Space, and arrow-key navigation.
+    const tabs = [...document.querySelectorAll('.workload-tab')];
+    const panels = [...document.querySelectorAll('.workload-panel')];
+    function activateTab(tab, focus = false) {
+      const target = tab.getAttribute('aria-controls');
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      panels.forEach(panel => panel.hidden = panel.id !== target);
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[next], true);
+      });
+    });
+    if (tabs.length) activateTab(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+
+    // Copy install commands when the command block is clicked or keyboard-activated.
+    async function copyCommand(element) {
+      const code = element.querySelector('code');
+      if (!code) return;
+      const command = code.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(command);
+        notify(messages[language].copied);
+      } catch (_) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        notify(messages[language].copyFail);
+      }
+    }
+    document.querySelectorAll('.command-copy').forEach(el => {
+      el.addEventListener('click', () => copyCommand(el));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyCommand(el); }
+      });
+    });
+
+    // Download actions only start a download when a real URL is configured.
+    // Configure window.EYADTSСAT_DOWNLOADS before this script for published installers.
+    const downloads = window.EYADTSCAT_DOWNLOADS || {};
+    document.querySelectorAll('[data-download-os]').forEach(button => {
+      button.addEventListener('click', () => {
+        const os = button.getAttribute('data-download-os');
+        const url = downloads[os];
+        if (typeof url === 'string' && url.trim()) {
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = '';
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } else {
+          notify(messages[language].unavailable);
+        }
+      });
+    });
+
+    const closeBanner = document.getElementById('download-banner-close');
+    if (closeBanner) closeBanner.addEventListener('click', () => {
+      const banner = document.getElementById('download-banner');
+      if (banner) banner.hidden = true;
+    });
+
+    // Reveal sections as they enter the viewport.
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    // Smooth in-page navigation and close toast on Escape.
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        const toast = document.getElementById('ey-toast');
+        if (toast) toast.hidden = true;
+      }
+    });
+  })();
+  </script>
+
+
+</body></html>
